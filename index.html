@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UFC 326: Holloway vs Oliveira | Visionado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #1a1a1a;
+            --accent: #000000;
+            --gray-light: #f4f4f4;
+            --gray-mid: #888888;
+            --sidebar-width: 280px;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            line-height: 1.8;
+        }
+
+        /* --- MENÚ LATERAL --- */
+        #sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--bg);
+            border-right: 1px solid #eee;
+            position: fixed;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            border-bottom: 2px solid black;
+            padding-bottom: 5px;
+            width: fit-content;
+        }
+
+        #sidebar nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #sidebar nav ul li {
+            margin-bottom: 20px;
+        }
+
+        #sidebar nav ul li a {
+            text-decoration: none;
+            color: var(--gray-mid);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        #sidebar nav ul li a:hover, 
+        #sidebar nav ul li a.active {
+            color: var(--accent);
+            padding-left: 10px;
+        }
+
+        /* --- CONTIDO PRINCIPAL --- */
+        main {
+            margin-left: var(--sidebar-width);
+            padding: 60px 8%;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* Ventá do vídeo */
+        .video-container {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            margin-bottom: 50px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1s forwards;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            letter-spacing: -2px;
+        }
+
+        .meta {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gray-mid);
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        section {
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-left: 3px solid black;
+            padding-left: 20px;
+            margin-bottom: 25px;
+        }
+
+        .highlight {
+            background: var(--gray-light);
+            padding: 25px;
+            border-radius: 2px;
+            font-style: italic;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 900px) {
+            #sidebar { display: none; }
+            main { margin-left: 0; padding: 40px 20px; }
+            header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside id="sidebar">
+        <div class="brand">UFC_PLAYER</div>
+        <nav>
+            <ul>
+                <li><a href="#video" class="nav-link">Reprodutor</a></li>
+                <li><a href="#analise" class="nav-link">Análise Técnica</a></li>
+                <li><a href="#estatisticas" class="nav-link">Estatísticas</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <header id="video">
+            <span class="meta">UFC 326 | Resumo Oficial</span>
+            <h1>Holloway vs. Oliveira</h1>
+        </header>
+
+        <div class="video-container">
+            <iframe 
+                src="https://www.youtube.com/embed/9rKI23oZNbY" 
+                title="YouTube video player" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <section id="analise">
+            <h2>Análise do Combate</h2>
+            <p>O combate polo título <strong>BMF</strong> entre Max Holloway e Charles Oliveira resultou nunha exhibición estratéxica por parte do brasileiro. Desde o primeiro minuto, Oliveira impuxo o seu xogo de presión, buscando o derribo e dominando as posicións no chan.</p>
+            <div class="highlight">
+                "Oliveira demostrou por que é o mestre da finalización, mantendo o control da costa de Holloway durante gran parte dos asaltos."
+            </div>
+        </section>
+
+        <section id="estatisticas">
+            <h2>Datos Clave</h2>
+            <ul>
+                <li><strong>Control no chan:</strong> Dominio case total de Oliveira nos rounds 1, 2 e 4.</li>
+                <li><strong>Resistencia:</strong> Holloway sobreviviu a varios intentos de mataleón de alta intensidade.</li>
+                <li><strong>Resultado:</strong> Vitoria incontestable para Charles Oliveira por decisión.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        // Animación de aparición ao facer scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Resaltar link activo
+        window.addEventListener('scroll', () => {
+            let current = "";
+            document.querySelectorAll('section, header').forEach(section => {
+                if (pageYOffset >= section.offsetTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
